@@ -1,56 +1,65 @@
 @font-face {
-    font-family: "Sansation";
-    src: url("fonts/Sansation_Regular.ttf");
+    font-family: "Josefin";
+    src: url("fonts/JosefinSans-Regular.ttf");
     font-weight: 400;
 }
 
 @font-face {
-    font-family: "Sansation";
-    src: url("fonts/Sansation_Bold.ttf");
-    font-weight: 700;
+    font-family: "Alata";
+    src: url("fonts/Alata-Regular.ttf");
+    font-weight: 400;
+}
+
+:root {
+    --bg-top: #2563a6;
+    --bg-bottom: #1d4e89;
+    --text: #E6EFFC;
+    --text-soft: #c2d4ec;
+    --error: #ffd6d6;
+}
+
+body.night {
+    --bg-top: #1e1b4b;
+    --bg-bottom: #0f172a;
+    --text: #E6EFFC;
+    --text-soft: #819bc1;
 }
 
 body {
     margin: 0;
-    font-family: "Sansation", sans-serif;
-    background-color: #130f40;
-    color: #dff9fb;
+    min-height: 100vh;
+    font-family: "Josefin", sans-serif;
+    color: var(--text);
+    background: linear-gradient(var(--bg-top), var(--bg-bottom)) fixed;
 }
 
-.left, 
-.statut, 
-.right {
-    flex: 1;
-}
-
-.left {
-    height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    padding: 10vh 0;
-    padding-left: 4vw;
-    box-sizing: border-box;
-}
-
-.right {
-    height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    padding: 18vh 0;
-    box-sizing: border-box;
-    align-items: center;
-}
-
-h1, p {
+h1,
+p {
     margin: 0;
 }
 
 .weather {
     height: 100vh;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-items: center;
+}
+
+.left,
+.right {
+    height: 100vh;
+    box-sizing: border-box;
     display: flex;
-    justify-content: space-around;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.left {
+    padding: 10vh 0 10vh 4vw;
+}
+
+.right {
+    padding: 18vh 0;
     align-items: center;
 }
 
@@ -61,10 +70,26 @@ h1, p {
     justify-content: center;
 }
 
-.wind, .humidity {
+#cityElement {
+    font-family: "Alata", sans-serif;
+    font-size: 8vh;
+    font-weight: 400;
+}
+
+.time {
     display: flex;
     flex-direction: column;
-    align-items: center;
+    font-size: 3vh;
+    color: var(--text-soft);
+}
+
+#iconElement {
+    width: 50vh;
+}
+
+#weatherStateElement {
+    font-size: 6vh;
+    text-align: center;
 }
 
 .temperature {
@@ -72,33 +97,42 @@ h1, p {
     align-items: center;
 }
 
-#cityElement    { 
-    font-size: 8vh;
+#temperatureElement {
+    font-family: "Alata", sans-serif;
+    font-size: 12vh;
+    text-align: center;
 }
 
 #errorElement {
     font-size: 4vh;
-    color: #ffb3b3;
+    color: var(--error);
     text-align: center;
 }
 
-.timeElement     { 
-    font-size: 3vh; 
+.humidity,
+.wind {
     display: flex;
     flex-direction: column;
+    align-items: center;
 }
 
-#icons   { width: 60vh; }
-#weatherStateElement   { font-size: 6vh; text-align: center; }
-#temperatureElement     { font-size: 13vh; }
-#humidityElement, #windElement  { font-size: 6vh; }
+#humidityElement,
+#windElement {
+    font-size: 6vh;
+}
 
-.humidity .icon, 
-.wind .icon { 
-    width: 20vh; 
+.humidity .icon,
+.wind .icon {
+    width: 20vh;
 }
 
 body.error .left,
 body.error .right {
     visibility: hidden;
+}
+
+body.error #iconElement,
+body.error #weatherStateElement,
+body.error .temperature {
+    display: none;
 }

@@ -12,11 +12,12 @@ Projet réalisé pour la préparation à la journée de sélection du parcours C
 - Température, description du temps, humidité et vitesse du vent
 - Pictogramme adapté aux conditions météo
 - Pictogramme adapté au cycle jour/nuit
+- Thème de couleurs adapté au jour et à la nuit
 - Animation du pictogramme dont la vitesse suit la vitesse réelle du vent
 - Mise à jour automatique des données toutes les heures
 - Heure de la dernière mise à jour affichée à l'écran
 - Texte et icône de secours si le code météo est inconnu
-- Gestion des erreurs : fichier de configuration illisible ou incomplet, ville introuvable, API indisponible, avec un message clair à l'écran
+- Gestion des erreurs : fichier de configuration illisible ou incomplet, ville introuvable, API indisponible, avec un message clair au centre de l'écran (les données périmées étant masquées)
 - Encodage du nom de ville dans l'adresse de l'API
 
 ## Technologies
@@ -38,7 +39,7 @@ weather-report/
 ├── package.json         → configuration du projet et commande de test
 ├── ACCESSIBILITY.md     → engagements et limites d'accessibilité
 ├── icons/               → pictogrammes météo
-├── fonts/               → police Sansation
+├── fonts/               → polices Josefin Sans et Alata
 ├── .github/workflows/   → intégration continue
 └── tests/               → tests automatisés
 ```
@@ -98,6 +99,7 @@ Les fonctions de récupération des données ne modifient jamais la page, et la 
 | Connexion coupée | Mode « Offline » des outils de développement | Message d'erreur affiché à l'écran | ✅ Conforme |
 | Retour à la normale | Correction de la configuration | Message d'erreur effacé, météo affichée | ✅ Conforme |
 | Tentative d'injection HTML (XSS) | `{ "ville": "<img src=x onerror=alert('XSS')>" }` | Message « Ville introuvable » affiché avec la balise en texte brut, aucun code exécuté | ✅ Conforme |
+| Masquage en cas d'erreur | Ville inexistante, puis retour à « Montpellier » | Seul le message d'erreur s'affiche, au centre ; tout réapparaît une fois la ville corrigée | ✅ Conforme |
 
 ## Tests unitaires
 
@@ -133,4 +135,4 @@ Les tests s'exécutent aussi automatiquement à chaque push grâce à GitHub Act
 - Données météo : [Open-Meteo](https://open-meteo.com/), sous licence CC BY 4.0
 - Icônes : [Meteocons](https://github.com/basmilius/weather-icons) de Bas Milius, sous licence MIT
 - Lottie : Bibliothèque lottie-web, sous licence MIT
-- Police : Sansation de Bernd Montag, sous licence SIL Open Font License
+- Polices : [Josefin Sans](https://fonts.google.com/specimen/Josefin+Sans) et [Alata](https://fonts.google.com/specimen/Alata), sous licence SIL Open Font License

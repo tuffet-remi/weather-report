@@ -83,6 +83,7 @@ function displayWeather(city, weather) {
 
 	errorElement.textContent = "";
 	document.body.classList.remove("error");
+	document.body.classList.toggle("night", weather.isDay === 0);
 }
 
 function displayError(error) {
