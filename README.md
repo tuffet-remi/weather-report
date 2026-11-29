@@ -97,6 +97,7 @@ Les fonctions de récupération des données ne modifient jamais la page, et la 
 | Fichier de configuration absent | Renommage de `conf.json` | Message « Impossible de lire le fichier de configuration » | ✅ Conforme |
 | Connexion coupée | Mode « Offline » des outils de développement | Message d'erreur affiché à l'écran | ✅ Conforme |
 | Retour à la normale | Correction de la configuration | Message d'erreur effacé, météo affichée | ✅ Conforme |
+| Tentative d'injection HTML (XSS) | `{ "ville": "<img src=x onerror=alert('XSS')>" }` | Message « Ville introuvable » affiché avec la balise en texte brut, aucun code exécuté | ✅ Conforme |
 
 ## Tests unitaires
 
@@ -116,6 +117,7 @@ Les tests s'exécutent aussi automatiquement à chaque push grâce à GitHub Act
 - **Tailles en unités `vh`** : l'interface s'adapte à la taille de l'écran.
 - **Fort contraste et grandes polices** : l'écran doit être lisible de loin.
 - **Texte alternatif sur les icônes** : pour l'accessibilité.
+- **textContent plutôt que innerHTML** : les données sont toujours affichées comme du texte, ce qui protège contre les injections de code (XSS).
 
 ## Améliorations possibles
 

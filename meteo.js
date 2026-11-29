@@ -82,12 +82,13 @@ function displayWeather(city, weather) {
 	timeElement.textContent = new Date().toLocaleTimeString();
 
 	errorElement.textContent = "";
-
+	document.body.classList.remove("error");
 }
 
 function displayError(error) {
 	errorElement.textContent = error.message;
 	console.error(error);
+	document.body.classList.add("error");
 }
 		
 async function updateWeather() {
