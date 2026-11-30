@@ -3,6 +3,10 @@
 
 **Voir le projet en ligne :** https://tuffet-remi.github.io/weather-report/
 
+| Thème de jour | Thème de nuit |
+|---|---|
+| ![Aperçu de l'écran météo, thème de jour](docs/apercu_jour.png) | ![Aperçu de l'écran météo, thème de nuit](docs/apercu_nuit.png) |
+
 Interface conçue pour afficher la météo sur les écrans d'information des stations et des véhicules de transport en commun (format paysage).
 Projet réalisé pour la préparation à la journée de sélection du parcours Concepteur Développeur d'Applications (Simplon).
 
@@ -41,6 +45,7 @@ weather-report/
 ├── icons/               → pictogrammes météo
 ├── fonts/               → polices Josefin Sans et Alata
 ├── .github/workflows/   → intégration continue
+├── docs/                → captures d'écran
 └── tests/               → tests automatisés
 ```
 
